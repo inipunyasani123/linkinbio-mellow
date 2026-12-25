@@ -9,6 +9,12 @@ const nextConfig = {
     deviceSizes: [640, 828, 1080, 1280, 1920],
     imageSizes: [64, 128, 256, 384],
   },
+  // Foto ini sudah diganti, tetapi Google masih mencari berkas lamanya: arahkan ke foto penggantinya.
+  async redirects() {
+    return [
+      { source: '/_img/images/mella.0301ec5d-:lebar.webp', destination: '/_img/images/mella.160672a1-:lebar.webp', permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: '/_img/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
